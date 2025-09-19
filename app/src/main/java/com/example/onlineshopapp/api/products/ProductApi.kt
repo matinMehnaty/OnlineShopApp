@@ -1,0 +1,32 @@
+package com.example.onlineshopapp.api.products
+
+import com.example.onlineshopapp.models.ServiceResponse
+import com.example.onlineshopapp.models.products.Product
+import retrofit2.http.GET
+import retrofit2.http.Path
+import retrofit2.http.Query
+
+interface ProductApi {
+
+    @GET("/api/product")
+    suspend fun getProduct(
+        @Query("pageSize") pageSize: Int,
+        @Query("pageIndex") pageIndex: Int
+    ): ServiceResponse<Product>
+
+    @GET("/api/product/cat/{id}")
+    suspend fun getProductsByCategoryId(
+        @Path("id") categoryId: Long,
+        @Query("pageSize") pageSize: Int,
+    @Query("pageIndex") pageIndex: Int
+    ): ServiceResponse<Product>
+
+    @GET("/api/product/{id}")
+    suspend fun getProductById(@Path("id") id: Long): ServiceResponse<Product>
+
+    @GET("/api/product/popular")
+    suspend fun getPopularProducts(): ServiceResponse<Product>
+
+    @GET("/api/product/new")
+    suspend fun getNewProducts(): ServiceResponse<Product>
+}
